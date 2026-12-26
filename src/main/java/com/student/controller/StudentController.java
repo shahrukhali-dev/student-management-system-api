@@ -30,4 +30,9 @@ public class StudentController {
     public Student getStudentById(@PathVariable Long id) {
         return studentService.getStudentByID(id);
     }
+
+    @PutMapping("/{id}")
+    public Student updateStudent(@PathVariable Long id, @RequestBody Student student) {
+        return studentService.updateStudent(id, student);
+    }
 }
