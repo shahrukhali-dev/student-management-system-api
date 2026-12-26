@@ -2,7 +2,9 @@ package com.student.service;
 
 import com.student.entity.Student;
 import com.student.repository.StudentRepository;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
 
@@ -40,6 +42,15 @@ public class StudentService {
         existingStudent.setAge(updatedStudent.getAge());
 
         return studentRepository.save(existingStudent);
+    }
+
+    public void deleteStudent(Long id) {
+        Student student = studentRepository.findById(id)
+                .orElseThrow(() ->
+                        new ResponseStatusException(HttpStatus.NOT_FOUND, "Student not found with id: " + id)
+                );
+
+        studentRepository.delete(student);
     }
 
 }
