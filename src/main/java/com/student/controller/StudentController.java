@@ -5,6 +5,7 @@ import com.student.service.StudentService;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.Map;
 
 @RestController
 @RequestMapping("/api/students")
@@ -28,7 +29,7 @@ public class StudentController {
 
     @GetMapping("/{id}")
     public Student getStudentById(@PathVariable Long id) {
-        return studentService.getStudentByID(id);
+        return studentService.getStudentById(id);
     }
 
     @PutMapping("/{id}")
@@ -40,6 +41,11 @@ public class StudentController {
     public String deleteStudent(@PathVariable Long id) {
         studentService.deleteStudent(id);
         return "Student deleted successfully with id:" + id;
+    }
+
+    @PatchMapping("{id}")
+    public Student patchStudent(@PathVariable Long id, @RequestBody Map<String, Object> updates) {
+        return studentService.patchStudent(id, updates);
     }
     
 }
